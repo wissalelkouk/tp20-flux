@@ -1,0 +1,9 @@
+replicaCount: 1
+
+image:
+  repository: traefik/whoami
+  tag: v1.10.1
+
+ingress:
+  enabled: false
+  host: whoami.lab.local
