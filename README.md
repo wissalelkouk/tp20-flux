@@ -159,6 +159,10 @@ Tant que la Kustomization est suspendue (`SUSPENDED True`), la modification manu
 
 ![Suspend et resume](captures/flux-suspend.png)
 
+### Prune : suppression d'une ressource dans Git
+
+`service.yaml` est retiré de `apps/base/` (le fichier et la ligne de `resources` dans `kustomization.yaml`), puis poussé (commit `6067316`). Comme `prune: true` est activé dans `apps.yaml`, Flux supprime le Service du cluster : une ressource retirée de Git disparaît aussi du cluster. Le `git revert` (commit `29c5cfe`) la fait recréer. C'est le même comportement que le prune d'Argo CD au TP19.
+
 ---
 
 ## 5. Partie 4 : HelmRelease
@@ -253,12 +257,16 @@ Pendant tout le test, les deux pods d'origine ont continué de tourner (aucune i
 Historique des commits du dépôt `tp20-flux` :
 
 ```
+734a7b1 docs: README du TP20 et captures
 418ef9a Revert "test: tag cassé v9.9.9 pour la remédiation Helm"
 a7eeed6 test: tag cassé v9.9.9 pour la remédiation Helm
-576b4f5 Revert (faute volontaire dans apps/dev)
+033f093 feat(helm): chart whoami et HelmRelease avec remédiation
+29c5cfe Revert "test(prune): suppression du Service"
+6067316 test(prune): suppression du Service
+576b4f5 Revert "test: faute volontaire dans apps/dev"
 6fb8693 test: faute volontaire dans apps/dev
 81effb9 feat(apps): Kustomization apps-dev et application whoami
-3398fb8 Add Flux sync manifests (bootstrap)
+3398fb8 Add Flux sync manifests
 ```
 
 ---
