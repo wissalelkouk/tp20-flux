@@ -5,7 +5,7 @@ namespace: whoami-flux
 
 resources:
   - namespace.yaml
-  - ../basee
+  - ../base
 
 configMapGenerator:
   - name: whoami-config
